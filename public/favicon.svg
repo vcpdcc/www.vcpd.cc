@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vcpd-shield" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066CC" />
+      <stop offset="100%" stop-color="#0A2540" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 4L10 12.5V29.5C10 44.2 19.4 55.3 32 60C44.6 55.3 54 44.2 54 29.5V12.5L32 4Z"
+    fill="url(#vcpd-shield)"
+  />
+  <path
+    d="M32 9.5L15.5 16V29.5C15.5 41.2 22.4 50.1 32 54.2C41.6 50.1 48.5 41.2 48.5 29.5V16L32 9.5Z"
+    stroke="#FFFFFF"
+    stroke-opacity="0.28"
+    stroke-width="1.5"
+  />
+  <path
+    d="M23 23L32 41L41 23"
+    stroke="#FFFFFF"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="32" cy="18" r="2.2" fill="#4DA3FF" />
+</svg>

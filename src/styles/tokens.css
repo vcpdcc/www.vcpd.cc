@@ -1,0 +1,131 @@
+/* ==========================================================================
+   VCPD Interface System — Synced from Google Stitch (.stitch/DESIGN.md)
+   Light (Day Watch) & Dark (Night Watch) Tokens + Accessibility Overrides
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  --bg-canvas: #F6F7F9;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F0F2F5;
+  --bg-muted: #ECEFF3;
+  --bg-glass: rgba(246, 247, 249, 0.84);
+  --border-hairline: #E2E6EC;
+  --border-strong: #C3C8D4;
+
+  --label-primary: #111318;
+  --label-secondary: #525866;
+  --label-tertiary: #6B7280;
+
+  --accent-primary: #1D5BFF;
+  --accent-primary-hover: #1448D6;
+  --accent-soft: #DCE4FF;
+  --accent-coral: #B83A14;
+  --accent-coral-soft: rgba(184, 58, 20, 0.11);
+
+  --status-active: #15803D;
+  --status-active-soft: rgba(21, 128, 61, 0.11);
+
+  /* Precinct Obsidian hardware surfaces (shared tactical contrast) */
+  --mdt-bg: #141923;
+  --mdt-surface: #1C2331;
+  --mdt-surface-dim: #0D1017;
+  --mdt-border: rgba(255, 255, 255, 0.09);
+  --mdt-text: #F4F6F9;
+  --mdt-text-muted: #94A0B4;
+  --mdt-text-dim: #7C889E;
+  --mdt-accent: #4B83FF;
+  --mdt-emerald: #34D399;
+  --mdt-amber: #FBBF24;
+  --mdt-coral: #FB7185;
+
+  --shadow-card: 0 2px 14px rgba(17, 19, 24, 0.045);
+  --shadow-elevated: 0 20px 44px rgba(13, 16, 23, 0.14);
+  --shadow-popover: 0 14px 36px rgba(17, 19, 24, 0.12);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #0D1017;
+  --bg-elevated: #141923;
+  --bg-subtle: #111620;
+  --bg-muted: #1C2331;
+  --bg-glass: rgba(13, 16, 23, 0.84);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.20);
+
+  --label-primary: #F4F6F9;
+  --label-secondary: #94A0B4;
+  --label-tertiary: #7C889E;
+
+  --accent-primary: #4B83FF;
+  --accent-primary-hover: #6E9BFF;
+  --accent-soft: rgba(75, 131, 255, 0.16);
+  --accent-coral: #FB7185;
+  --accent-coral-soft: rgba(251, 113, 133, 0.15);
+
+  --status-active: #34D399;
+  --status-active-soft: rgba(52, 211, 153, 0.14);
+
+  --mdt-bg: #141923;
+  --mdt-surface: #1C2331;
+  --mdt-surface-dim: #0B0E14;
+  --mdt-border: rgba(255, 255, 255, 0.10);
+  --mdt-text: #F4F6F9;
+  --mdt-text-muted: #94A0B4;
+  --mdt-text-dim: #7C889E;
+  --mdt-accent: #4B83FF;
+  --mdt-emerald: #34D399;
+  --mdt-amber: #FBBF24;
+  --mdt-coral: #FB7185;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 22px 52px rgba(0, 0, 0, 0.48);
+  --shadow-popover: 0 16px 48px rgba(0, 0, 0, 0.56);
+}
+
+:root {
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic',
+    sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans JP', 'Noto Sans KR',
+    'Noto Sans Arabic', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  --container-max: 1200px;
+  --nav-height: 68px;
+  --space-section: clamp(4rem, 7.5vw, 6.75rem);
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme='light'] {
+    --border-hairline: rgba(17, 19, 24, 0.26);
+    --border-strong: rgba(17, 19, 24, 0.52);
+    --label-secondary: #2D323E;
+    --label-tertiary: #414856;
+  }
+
+  [data-theme='dark'] {
+    --border-hairline: rgba(255, 255, 255, 0.28);
+    --border-strong: rgba(255, 255, 255, 0.52);
+    --label-secondary: #CBD5E1;
+    --label-tertiary: #A7B3C6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+  }
+}
