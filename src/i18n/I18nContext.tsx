@@ -4,19 +4,21 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   DICTIONARIES,
-  LOCALE_STORAGE_KEY,
   LOCALES,
-  detectInitialLocale,
+  getLocaleMeta,
+  getPathForLocale,
 } from './index';
+import { syncSeoHead } from '../seo/syncSeoHead';
 import type { LocaleCode, LocaleMeta, TranslationDictionary } from './types';
 
 interface I18nContextValue {
   locale: LocaleCode;
+  localeMeta: LocaleMeta;
   dir: 'ltr' | 'rtl';
   t: TranslationDictionary;
   setLocale: (locale: LocaleCode) => void;
@@ -25,56 +27,39 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function syncDocumentMetadata(
-  locale: LocaleCode,
-  dir: 'ltr' | 'rtl',
-  t: TranslationDictionary
-): void {
-  const root = document.documentElement;
-  root.lang = locale;
-  root.dir = dir;
-  document.title = t.meta.title;
+export function I18nProvider({
+  locale,
+  children,
+}: {
+  locale: LocaleCode;
+  children: ReactNode;
+}) {
+  const navigate = useNavigate();
 
-  const descriptionMeta = document.querySelector<HTMLMetaElement>(
-    'meta[name="description"]'
-  );
-  if (descriptionMeta) {
-    descriptionMeta.content = t.meta.description;
-  }
-}
-
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<LocaleCode>(detectInitialLocale);
-
-  const meta = useMemo(
-    () => LOCALES.find((item) => item.code === locale) ?? LOCALES[0],
-    [locale]
-  );
-
+  const localeMeta = useMemo(() => getLocaleMeta(locale), [locale]);
   const t = DICTIONARIES[locale];
 
   useEffect(() => {
-    syncDocumentMetadata(locale, meta.dir, t);
-  }, [locale, meta.dir, t]);
+    syncSeoHead(localeMeta, t);
+  }, [localeMeta, t]);
 
-  const setLocale = useCallback((nextLocale: LocaleCode) => {
-    setLocaleState(nextLocale);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
-    } catch {
-      // Ignore storage errors in restricted browsing contexts.
-    }
-  }, []);
+  const setLocale = useCallback(
+    (nextLocale: LocaleCode) => {
+      navigate(getPathForLocale(nextLocale));
+    },
+    [navigate]
+  );
 
   const value = useMemo<I18nContextValue>(
     () => ({
       locale,
-      dir: meta.dir,
+      localeMeta,
+      dir: localeMeta.dir,
       t,
       setLocale,
       locales: LOCALES,
     }),
-    [locale, meta.dir, t, setLocale]
+    [locale, localeMeta, t, setLocale]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

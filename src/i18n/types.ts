@@ -1,6 +1,6 @@
 export type LocaleCode =
-  | 'zh-CN'
   | 'en'
+  | 'zh-CN'
   | 'ja'
   | 'ko'
   | 'es'
@@ -12,9 +12,16 @@ export type LocaleCode =
 
 export interface LocaleMeta {
   code: LocaleCode;
+  slug: string;
+  path: string;
+  hreflang: string;
+  ogLocale: string;
   nativeName: string;
   englishName: string;
   dir: 'ltr' | 'rtl';
+  title: string;
+  description: string;
+  keywords: string;
 }
 
 export interface TranslationDictionary {

@@ -8,26 +8,33 @@ import ko from './locales/ko';
 import pt from './locales/pt';
 import ru from './locales/ru';
 import zhCN from './locales/zh-CN';
+import seoManifest from './seo-manifest.json';
 import type { LocaleCode, LocaleMeta, TranslationDictionary } from './types';
 
-export const LOCALE_STORAGE_KEY = 'vcpd-locale';
+export const SITE_URL = seoManifest.siteUrl;
+export const GITHUB_URL = seoManifest.githubUrl;
+export const OG_IMAGE_URL = seoManifest.ogImage;
+export const OG_IMAGE_WIDTH = seoManifest.ogImageWidth;
+export const OG_IMAGE_HEIGHT = seoManifest.ogImageHeight;
+export const DEFAULT_LOCALE: LocaleCode = 'en';
 
-export const LOCALES: readonly LocaleMeta[] = [
-  { code: 'zh-CN', nativeName: '简体中文', englishName: 'Simplified Chinese', dir: 'ltr' },
-  { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr' },
-  { code: 'ja', nativeName: '日本語', englishName: 'Japanese', dir: 'ltr' },
-  { code: 'ko', nativeName: '한국어', englishName: 'Korean', dir: 'ltr' },
-  { code: 'es', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr' },
-  { code: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
-  { code: 'de', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr' },
-  { code: 'pt', nativeName: 'Português', englishName: 'Portuguese', dir: 'ltr' },
-  { code: 'ru', nativeName: 'Русский', englishName: 'Russian', dir: 'ltr' },
-  { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl' },
-] as const;
+export const LOCALES: readonly LocaleMeta[] = seoManifest.locales.map((item) => ({
+  code: item.code as LocaleCode,
+  slug: item.slug,
+  path: item.path,
+  hreflang: item.hreflang,
+  ogLocale: item.ogLocale,
+  nativeName: item.nativeName,
+  englishName: item.englishName,
+  dir: item.dir as 'ltr' | 'rtl',
+  title: item.title,
+  description: item.description,
+  keywords: item.keywords,
+}));
 
 export const DICTIONARIES: Record<LocaleCode, TranslationDictionary> = {
-  'zh-CN': zhCN,
   en,
+  'zh-CN': zhCN,
   ja,
   ko,
   es,
@@ -38,57 +45,10 @@ export const DICTIONARIES: Record<LocaleCode, TranslationDictionary> = {
   ar,
 };
 
-const VALID_LOCALE_CODES = new Set<string>(LOCALES.map((item) => item.code));
-
-export function isValidLocaleCode(value: string | null): value is LocaleCode {
-  return value !== null && VALID_LOCALE_CODES.has(value);
+export function getLocaleMeta(code: LocaleCode): LocaleMeta {
+  return LOCALES.find((item) => item.code === code) ?? LOCALES[0];
 }
 
-function matchBrowserLocale(rawTag: string): LocaleCode | null {
-  const normalized = rawTag.trim().toLowerCase();
-  if (!normalized) {
-    return null;
-  }
-
-  if (normalized === 'zh-cn' || normalized.startsWith('zh')) {
-    return 'zh-CN';
-  }
-
-  const exactMatch = LOCALES.find((item) => item.code.toLowerCase() === normalized);
-  if (exactMatch) {
-    return exactMatch.code;
-  }
-
-  const baseLang = normalized.split('-')[0];
-  const prefixMatch = LOCALES.find((item) => item.code.toLowerCase() === baseLang);
-  return prefixMatch ? prefixMatch.code : null;
-}
-
-export function detectInitialLocale(): LocaleCode {
-  try {
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (isValidLocaleCode(stored)) {
-      return stored;
-    }
-  } catch {
-    // Ignore storage errors in restricted browsing contexts.
-  }
-
-  if (typeof navigator !== 'undefined') {
-    const candidates =
-      Array.isArray(navigator.languages) && navigator.languages.length > 0
-        ? navigator.languages
-        : navigator.language
-          ? [navigator.language]
-          : [];
-
-    for (const candidate of candidates) {
-      const matched = matchBrowserLocale(candidate);
-      if (matched) {
-        return matched;
-      }
-    }
-  }
-
-  return 'zh-CN';
+export function getPathForLocale(code: LocaleCode): string {
+  return getLocaleMeta(code).path;
 }

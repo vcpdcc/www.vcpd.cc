@@ -1,17 +1,15 @@
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import './chrome.css';
 
 export function LanguageSelector() {
-  const { locale, t, setLocale, locales } = useI18n();
+  const { locale, localeMeta, t, locales } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listboxId = useId();
-
-  const activeLocale =
-    locales.find((item) => item.code === locale) ?? locales[0];
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,12 +39,6 @@ export function LanguageSelector() {
     };
   }, [isOpen]);
 
-  const handleSelect = (code: typeof locale) => {
-    setLocale(code);
-    setIsOpen(false);
-    triggerRef.current?.focus();
-  };
-
   return (
     <div className="vcpd-lang-selector" ref={containerRef}>
       <button
@@ -60,9 +52,7 @@ export function LanguageSelector() {
         onClick={() => setIsOpen((prev) => !prev)}
       >
         <Globe size={16} strokeWidth={1.85} aria-hidden="true" />
-        <span className="vcpd-lang-trigger-label">
-          {activeLocale?.nativeName ?? locale}
-        </span>
+        <span className="vcpd-lang-trigger-label">{localeMeta.nativeName}</span>
         <ChevronDown
           size={15}
           strokeWidth={1.85}
@@ -85,18 +75,23 @@ export function LanguageSelector() {
           {locales.map((item) => {
             const isSelected = item.code === locale;
             return (
-              <button
+              <Link
                 key={item.code}
-                type="button"
+                to={item.path}
                 role="option"
                 aria-selected={isSelected}
+                aria-current={isSelected ? 'page' : undefined}
                 className={
                   isSelected
                     ? 'vcpd-lang-option vcpd-lang-option-active'
                     : 'vcpd-lang-option'
                 }
-                onClick={() => handleSelect(item.code)}
                 lang={item.code}
+                hrefLang={item.hreflang}
+                onClick={() => {
+                  setIsOpen(false);
+                  triggerRef.current?.focus();
+                }}
               >
                 <span className="vcpd-lang-option-text">
                   <span className="vcpd-lang-native">{item.nativeName}</span>
@@ -110,7 +105,7 @@ export function LanguageSelector() {
                     className="vcpd-lang-check"
                   />
                 )}
-              </button>
+              </Link>
             );
           })}
         </div>
